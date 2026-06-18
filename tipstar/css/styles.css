@@ -1,0 +1,1129 @@
+/* =============================================
+   TipStar — css/styles.css
+   Part 2: CSS Styling & Responsive Design
+   Brand: Gold (#D4A017), Black (#0A0A0A), White (#F5F5F0)
+   Author: TipStar — WEDE5020 PoE Part 2
+   ============================================= */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* ============================================
+   1. CSS RESET
+   Normalises default browser styles so the
+   site looks consistent across Chrome, Firefox,
+   Edge, and Safari.
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Responsive media — never overflow their container */
+img, video, iframe {
+  max-width: 100%;
+  display: block;
+}
+
+/* Remove bullets from nav lists only */
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* ============================================
+   2. CSS VARIABLES (Design Tokens)
+   ============================================ */
+:root {
+  --gold:        #D4A017;
+  --gold-light:  #F0C040;
+  --gold-dark:   #9A7210;
+  --black:       #0A0A0A;
+  --dark:        #111111;
+  --dark-2:      #1A1A1A;
+  --dark-3:      #252525;
+  --white:       #F5F5F0;
+  --grey:        #AAAAAA;
+  --grey-dark:   #555555;
+  --red:         #CC2222;
+  --red-bg:      rgba(204, 34, 34, 0.12);
+
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body:    'Barlow', Arial, sans-serif;
+
+  /* Spacing scale using rem */
+  --space-xs: 0.4rem;
+  --space-sm: 0.8rem;
+  --space-md: 1.4rem;
+  --space-lg: 2.4rem;
+
+  --radius:       5px;
+  --radius-lg:    10px;
+  --transition:   0.2s ease;
+  --shadow-card:  0 4px 18px rgba(0,0,0,0.5);
+  --shadow-glow:  0 0 0 3px rgba(212, 160, 23, 0.30);
+}
+
+/* ============================================
+   3. BASE / DEFAULT STYLES
+   Font, colour, line-height set globally so
+   every element inherits them by default.
+   ============================================ */
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;        /* 16px base */
+  line-height: 1.75;
+  min-height: 100vh;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.4rem 4rem;
+}
+
+/* ============================================
+   4. TYPOGRAPHY
+   ============================================ */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+p {
+  margin-bottom: var(--space-sm);
+  color: var(--white);
+  max-width: 68ch;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+/* Pseudo-class: hover */
+a:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+/* Pseudo-class: active — tactile feedback on click */
+a:active {
+  color: var(--gold-dark);
+}
+
+b, strong {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+ul, ol {
+  padding-left: 1.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+/* ============================================
+   5. LAYOUT — SITE HEADER
+   Flexbox column centres logo and tagline.
+   Background image with srcset on index.html
+   hero section — CSS handles header on inner pages.
+   ============================================ */
+header,
+#header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.8rem 1rem 1.2rem;
+  border-bottom: 2px solid var(--gold-dark);
+  margin-bottom: 0;
+}
+
+header p,
+#header p {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.35em;
+  color: var(--grey);
+  text-transform: uppercase;
+  max-width: none;
+  margin: 0.25rem 0 0;
+}
+
+/* ============================================
+   6. HERO SECTION (index.html)
+   Full-width background image with dark overlay.
+   ============================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  overflow: hidden;
+  border-bottom: 2px solid var(--gold-dark);
+  margin-bottom: 0;
+}
+
+/* The background image sits behind the dark overlay */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: brightness(0.35);
+}
+
+/* Text content sits on top of the image */
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content h1 {
+  text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+}
+
+.hero-content p {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.35em;
+  color: var(--grey);
+  text-transform: uppercase;
+  max-width: none;
+  margin: 0.25rem 0 0;
+}
+
+/* ============================================
+   7. NAVIGATION
+   Flexbox row, sticky, with hover/focus states.
+   ============================================ */
+nav {
+  background-color: var(--dark-2);
+  border-bottom: 2px solid var(--gold-dark);
+  padding: 0;
+  text-align: center;
+  margin-bottom: var(--space-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* Flexbox row for nav links */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav ul li {
+  margin: 0;
+}
+
+nav a {
+  display: inline-block;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.1rem;
+  transition: background-color var(--transition), color var(--transition);
+  text-decoration: none;
+}
+
+/* Pseudo-class: hover */
+nav a:hover {
+  background-color: var(--gold);
+  color: var(--black);
+  text-decoration: none;
+}
+
+/* Pseudo-class: focus — keyboard accessibility */
+nav a:focus {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -2px;
+}
+
+/* Active page highlight */
+nav a.active {
+  color: var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+/* ============================================
+   8. HR DIVIDERS
+   ============================================ */
+hr {
+  border: none;
+  border-top: 1px solid var(--dark-3);
+  margin: var(--space-lg) 0;
+}
+
+/* ============================================
+   9. LEAGUE SECTION CARDS (index.html)
+   CSS Grid is used for the team grid inside
+   each league section on wider screens.
+   ============================================ */
+#psl,
+#epl,
+#laliga {
+  background-color: var(--dark-2);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-card);
+  animation: fadeUp 0.5s ease both;
+}
+
+#psl  { animation-delay: 0.05s; }
+#epl  { animation-delay: 0.12s; }
+#laliga { animation-delay: 0.20s; }
+
+#psl h2, #epl h2, #laliga h2 { margin-top: 0; }
+
+#psl h3, #epl h3, #laliga h3 {
+  color: var(--gold-light);
+  border-bottom: 1px solid var(--dark-3);
+  padding-bottom: 0.25rem;
+  margin-top: var(--space-md);
+}
+
+/* Pseudo-class: hover on league cards */
+#psl:hover, #epl:hover, #laliga:hover {
+  border-left-color: var(--gold-light);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+/* ============================================
+   10. TEAM CARDS (teams.html)
+   CSS Grid layout — 2 columns on desktop
+   ============================================ */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* Single-team rows span full width */
+.team-grid .team-card:only-child {
+  grid-column: 1 / -1;
+}
+
+.team-card {
+  background-color: var(--dark-2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  border-top: 3px solid var(--gold-dark);
+}
+
+.team-card h3 {
+  color: var(--gold-light);
+  margin-top: 0;
+}
+
+/* Pseudo-class: hover on team cards */
+.team-card:hover {
+  border-top-color: var(--gold-light);
+  transition: border-color var(--transition);
+}
+
+/* ============================================
+   11. TABLES (teams.html)
+   ============================================ */
+table {
+  border-collapse: collapse;
+  margin-bottom: var(--space-sm);
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+table[border] { border: none; }
+
+td {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--dark-3);
+  font-size: 0.9rem;
+}
+
+tr:first-child td {
+  border-top: 2px solid var(--gold-dark);
+}
+
+td:first-child {
+  background-color: var(--dark-3);
+  width: 120px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+td:last-child {
+  background-color: var(--dark-2);
+}
+
+/* Pseudo-class: hover on table rows */
+tr:hover td {
+  background-color: rgba(212, 160, 23, 0.08);
+  transition: background-color var(--transition);
+}
+
+/* ============================================
+   12. FORMS (enquiry.html & contact.html)
+   ============================================ */
+form {
+  background-color: var(--dark-2);
+  border: 1px solid var(--dark-3);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  max-width: 580px;
+  margin-top: var(--space-sm);
+  box-shadow: var(--shadow-card);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+  margin-top: 0.8rem;
+}
+
+form label:first-of-type { margin-top: 0; }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+  width: 100%;
+  background-color: var(--dark-3);
+  border: 1px solid var(--grey-dark);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.2rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Pseudo-class: focus — gold glow ring */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: var(--shadow-glow);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4A017' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+select option {
+  background-color: var(--dark-3);
+  color: var(--white);
+}
+
+input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--gold);
+  margin-right: 0.5rem;
+  cursor: pointer;
+  transform: scale(1.2);
+}
+
+input[type="checkbox"] + label {
+  display: inline;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* Submit and Reset buttons */
+input[type="submit"],
+input[type="reset"] {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.7rem 2rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--gold);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+  margin-top: var(--space-sm);
+}
+
+input[type="submit"] {
+  background-color: var(--gold);
+  color: var(--black);
+  margin-right: 0.8rem;
+}
+
+/* Pseudo-class: hover on submit */
+input[type="submit"]:hover {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 12px rgba(240, 192, 64, 0.4);
+}
+
+/* Pseudo-class: active on submit */
+input[type="submit"]:active {
+  background-color: var(--gold-dark);
+  border-color: var(--gold-dark);
+  box-shadow: none;
+}
+
+input[type="reset"] {
+  background-color: transparent;
+  color: var(--gold);
+}
+
+/* Pseudo-class: hover on reset */
+input[type="reset"]:hover {
+  background-color: var(--dark-3);
+  color: var(--gold-light);
+}
+
+/* Pseudo-class: active on reset */
+input[type="reset"]:active {
+  background-color: var(--dark-2);
+}
+
+/* ============================================
+   13. GOOGLE MAPS IFRAMES
+   ============================================ */
+iframe {
+  border: 2px solid var(--gold-dark) !important;
+  border-radius: var(--radius);
+  margin-top: var(--space-xs);
+  width: 100%;
+  height: 260px;
+}
+
+/* ============================================
+   14. RESPONSIBLE GAMBLING NOTICE
+   ============================================ */
+.responsible-gambling,
+p[style*="color:red"],
+p[style*="color: red"] {
+  background-color: var(--red-bg);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius);
+  color: #FF7070 !important;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  max-width: 100%;
+  margin: var(--space-md) 0;
+}
+
+/* ============================================
+   15. FOOTER
+   Flexbox column, centred
+   ============================================ */
+footer,
+#footer {
+  border-top: 1px solid var(--dark-3);
+  padding-top: var(--space-md);
+  margin-top: var(--space-lg);
+  font-size: 0.82rem;
+  color: var(--grey-dark);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+footer p, #footer p {
+  max-width: none;
+  margin-bottom: 0.2rem;
+  color: var(--grey-dark);
+}
+
+footer a, #footer a {
+  color: var(--grey);
+  font-size: 0.82rem;
+  margin: 0 0.3rem;
+  transition: color var(--transition);
+}
+
+footer a:hover, #footer a:hover {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 0.6rem;
+}
+
+/* ============================================
+   16. ABOUT PAGE — How We Work card
+   ============================================ */
+.how-section {
+  background-color: var(--dark-2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* ============================================
+   17. LEAGUE NAV PILLS (index.html)
+   Flexbox row of pill links
+   ============================================ */
+.league-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.league-nav li a {
+  display: inline-block;
+  background-color: var(--dark-2);
+  border: 1px solid var(--gold-dark);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 1.1rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.league-nav li a:hover {
+  background-color: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+  text-decoration: none;
+}
+
+/* ============================================
+   18. RESPONSIVE IMAGES
+   max-width + height auto ensures images
+   never overflow. srcset/sizes used in HTML
+   for resolution switching.
+   ============================================ */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* ============================================
+   19. UTILITY CLASSES
+   ============================================ */
+.form-key,
+.disclaimer {
+  font-size: 0.85rem;
+  color: var(--grey);
+  margin-top: var(--space-sm);
+}
+
+/* ============================================
+   20. FADE-UP ANIMATION (CSS only, no JS)
+   ============================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+main > * {
+  animation: fadeUp 0.45s ease both;
+}
+
+/* ==============================================
+   21. RESPONSIVE — TABLET BREAKPOINT (768px)
+   Adjusts layout, typography, nav, images.
+   Multi-column switches to single column.
+   ============================================== */
+@media (max-width: 768px) {
+
+  /* Layout */
+  body {
+    padding: 0 1rem 3rem;
+  }
+
+  /* Team grid: 2-col → 1-col */
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* League cards: reduce padding */
+  #psl, #epl, #laliga {
+    border-radius: var(--radius);
+    padding: var(--space-sm);
+  }
+
+  /* Forms take full width */
+  form {
+    max-width: 100%;
+    padding: 1.4rem;
+  }
+
+  /* Typography */
+  h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); }
+  h2 { font-size: clamp(1.4rem, 4vw, 2rem); }
+  h3 { font-size: clamp(1.1rem, 3vw, 1.4rem); }
+  p  { max-width: 100%; }
+
+  /* Navigation */
+  nav a {
+    font-size: 0.78rem;
+    padding: 0.65rem 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* Tables */
+  table { max-width: 100%; }
+
+  /* Maps */
+  iframe { height: 220px; }
+
+  /* Hero */
+  .hero { min-height: 240px; padding: 2rem 1rem; }
+
+  /* League nav pills */
+  .league-nav { gap: 0.5rem; }
+}
+
+/* ==============================================
+   22. RESPONSIVE — MOBILE BREAKPOINT (480px)
+   Further adjustments for small screens.
+   ============================================== */
+@media (max-width: 480px) {
+
+  /* Layout */
+  body {
+    padding: 0 0.7rem 2.5rem;
+  }
+
+  /* Typography */
+  h1 {
+    font-size: clamp(2rem, 10vw, 2.8rem);
+    letter-spacing: 0.03em;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 5vw, 1.7rem);
+    margin-top: var(--space-md);
+  }
+
+  h3 { font-size: clamp(1rem, 4vw, 1.3rem); }
+
+  p, li {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  /* Navigation — compact */
+  nav a {
+    font-size: 0.7rem;
+    padding: 0.55rem 0.55rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Header */
+  header, #header {
+    padding: 1.8rem 0.5rem 1rem;
+  }
+
+  /* Hero */
+  .hero { min-height: 200px; padding: 1.5rem 0.75rem; }
+
+  /* League cards */
+  #psl, #epl, #laliga {
+    padding: var(--space-sm);
+    border-left-width: 3px;
+  }
+
+  /* Forms */
+  form {
+    padding: 1rem;
+    border-radius: var(--radius);
+  }
+
+  /* Buttons full-width on mobile */
+  input[type="submit"],
+  input[type="reset"] {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  /* Maps */
+  iframe { height: 190px; }
+
+  /* Tables */
+  td {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  td:first-child { width: 90px; }
+
+  /* League nav pills: stacked column */
+  .league-nav {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .league-nav li a {
+    display: block;
+    text-align: center;
+  }
+
+  /* Footer */
+  footer, #footer {
+    font-size: 0.78rem;
+  }
+}
+
+/* ============================================
+   PART 3 ADDITIONS
+   Styles for JS-powered interactive elements
+   ============================================ */
+
+/* ── Validation error messages ── */
+.error-msg {
+  color: #FF6666;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+  margin-bottom: 0.4rem;
+  display: none;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+input.invalid,
+textarea.invalid,
+select.invalid {
+  border-color: var(--red) !important;
+  box-shadow: 0 0 0 2px rgba(204,34,34,0.25) !important;
+}
+
+input.valid,
+textarea.valid,
+select.valid {
+  border-color: #4CAF50 !important;
+}
+
+/* ── Process response box (enquiry) ── */
+.form-response {
+  display: none;
+  background-color: var(--dark-2);
+  border-left: 4px solid #4CAF50;
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+  box-shadow: var(--shadow-card);
+  animation: fadeUp 0.4s ease both;
+}
+
+.form-response h3 {
+  color: #4CAF50;
+  margin-top: 0;
+}
+
+.form-response p {
+  color: var(--white);
+}
+
+/* ── Search bar (teams / index) ── */
+.search-bar {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.search-bar input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  margin-bottom: 0;
+}
+
+.search-bar button {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.4rem;
+  background-color: var(--gold);
+  color: var(--black);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.search-bar button:hover {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.no-results {
+  color: var(--grey);
+  font-style: italic;
+  display: none;
+  padding: var(--space-sm) 0;
+}
+
+/* ── Accordion (about.html — FAQ) ── */
+.accordion-item {
+  border: 1px solid var(--dark-3);
+  border-radius: var(--radius);
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+}
+
+.accordion-btn {
+  width: 100%;
+  background-color: var(--dark-2);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.9rem 1.1rem;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color var(--transition);
+}
+
+.accordion-btn:hover {
+  background-color: var(--dark-3);
+}
+
+.accordion-btn .acc-icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+  color: var(--gold);
+}
+
+.accordion-btn[aria-expanded="true"] .acc-icon {
+  transform: rotate(45deg);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  background-color: var(--dark-3);
+  padding: 0 1.1rem;
+}
+
+.accordion-body.open {
+  max-height: 400px;
+  padding: 0.9rem 1.1rem;
+}
+
+.accordion-body p {
+  color: var(--grey);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* ── Lightbox (teams.html gallery) ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: var(--radius);
+  border: 2px solid var(--dark-3);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.gallery-grid img:hover {
+  border-color: var(--gold);
+  transform: scale(1.02);
+}
+
+.lightbox-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: var(--space-md);
+}
+
+.lightbox-overlay.active {
+  display: flex;
+}
+
+.lightbox-overlay img {
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: var(--radius);
+  border: 2px solid var(--gold-dark);
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  color: var(--grey);
+  font-size: 0.9rem;
+  margin-top: var(--space-sm);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 2.2rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.lightbox-close:hover { color: var(--gold-light); }
+
+/* ── Leaflet interactive map override ── */
+#leaflet-map {
+  height: 320px;
+  border-radius: var(--radius);
+  border: 2px solid var(--gold-dark);
+  margin-top: var(--space-sm);
+  z-index: 1;
+}
+
+/* ── Toast notification ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--dark-2);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  color: var(--white);
+  padding: 0.9rem 1.4rem;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-card);
+  z-index: 900;
+  transform: translateY(120%);
+  transition: transform 0.35s ease;
+}
+
+.toast.show {
+  transform: translateY(0);
+}
+
+/* ── Responsive adjustments for Part 3 elements ── */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar button {
+    width: 100%;
+  }
+}

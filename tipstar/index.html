@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive viewport -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===================== SEO META TAGS ===================== -->
+  <!-- Title tag: keyword-rich, under 60 chars -->
+  <title>TipStar | Weekly Soccer Betting Tips South Africa</title>
+  <!-- Meta description: compelling summary, 150-160 chars -->
+  <meta name="description" content="TipStar provides free weekly soccer betting tips for PSL, EPL and La Liga. Analyse team strengths, weaknesses and form before you bet on Betway or Sporty Bet.">
+  <!-- Meta keywords: relevant SA betting search terms -->
+  <meta name="keywords" content="soccer betting tips, PSL tips, EPL predictions, La Liga tips, South Africa betting, Betway tips, Sporty Bet, Kaizer Chiefs, Mamelodi Sundowns, soccer predictions SA">
+  <!-- Canonical URL -->
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="TipStar | Weekly Soccer Betting Tips South Africa">
+  <meta property="og:description" content="Free weekly soccer tips for PSL, EPL and La Liga — know your team before you bet.">
+  <meta property="og:type" content="website">
+  <!-- ========================================================= -->
+
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Leaflet CSS for interactive map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <!-- =====================
+       HERO HEADER with background image.
+       srcset provides 3 resolutions so the
+       browser loads the correct size per device.
+       ===================== -->
+  <header class="hero">
+    <img
+      class="hero-bg"
+      src="images/background_photo-1024w.jpg"
+      srcset="
+        images/background_photo-480w.jpg  480w,
+        images/background_photo-768w.jpg  768w,
+        images/background_photo-1024w.jpg 1024w
+      "
+      sizes="(max-width: 480px) 480px, (max-width: 768px) 768px, 1024px"
+      alt="Soccer pitch at night under floodlights — TipStar betting tips"
+      width="1024" height="1024">
+    <div class="hero-content">
+      <h1>TipStar</h1>
+      <p>Weekly Soccer Betting Tips</p>
+    </div>
+  </header>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="teams.html">Teams</a></li>
+      <li><a href="enquiry.html">Enquiry</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- Welcome -->
+    <section aria-labelledby="welcome-heading">
+      <h2 id="welcome-heading">Welcome to TipStar</h2>
+      <p>TipStar helps you make better bets on soccer. Every week we break down team strengths, weaknesses, and form so you can pick smarter bets on Betway and Sporty Bet.</p>
+    </section>
+
+    <hr>
+
+    <!-- =====================
+         DYNAMIC SEARCH FEATURE
+         JS filters team cards across all sections
+         as the user types.
+         ===================== -->
+    <section aria-labelledby="search-heading">
+      <h2 id="search-heading">Search Teams</h2>
+      <p>Type a team name to instantly filter results across all leagues.</p>
+      <div class="search-bar">
+        <input type="text" id="team-search" placeholder="e.g. Kaizer Chiefs, Liverpool, Barcelona…" aria-label="Search teams">
+        <button id="search-btn" type="button">Search</button>
+      </div>
+      <!-- Shown by JS when no team matches the query -->
+      <p id="no-results" class="no-results">No teams found matching your search. Try a different name.</p>
+    </section>
+
+    <hr>
+
+    <!-- League anchor navigation -->
+    <section aria-labelledby="league-heading">
+      <h2 id="league-heading">Choose a League</h2>
+      <p>Pick a league to see the 3 teams we are watching this week.</p>
+      <ul class="league-nav">
+        <li><a href="#psl">PSL — DStv Premiership</a></li>
+        <li><a href="#epl">EPL — English Premier League</a></li>
+        <li><a href="#laliga">La Liga — Spain</a></li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <!-- PSL -->
+    <!-- Section wrapped in .league-section so JS can hide it when all cards are filtered out -->
+    <section id="psl" class="league-section" aria-labelledby="psl-heading">
+      <h2 id="psl-heading">PSL — DStv Premiership</h2>
+
+      <article class="team-card">
+        <h3>Kaizer Chiefs</h3>
+        <p><strong>Form:</strong> W W D L W</p>
+        <p><strong>Strengths:</strong> Strong home record at FNB Stadium. Big fan base provides extra motivation.</p>
+        <p><strong>Weaknesses:</strong> Defence struggles in away games. Key players pick up injuries regularly.</p>
+      </article>
+
+      <article class="team-card">
+        <h3>Mamelodi Sundowns</h3>
+        <p><strong>Form:</strong> W W W W W</p>
+        <p><strong>Strengths:</strong> Best team in the PSL right now. Dominant at home at Loftus Versfeld.</p>
+        <p><strong>Weaknesses:</strong> Can lose focus against weaker opponents. Fatigue after midweek cup fixtures.</p>
+      </article>
+
+      <article class="team-card">
+        <h3>Orlando Pirates</h3>
+        <p><strong>Form:</strong> W D W L D</p>
+        <p><strong>Strengths:</strong> Strong collective work ethic and disciplined midfield.</p>
+        <p><strong>Weaknesses:</strong> Struggle to convert chances. Form is inconsistent.</p>
+      </article>
+    </section>
+
+    <hr>
+
+    <!-- EPL -->
+    <section id="epl" class="league-section" aria-labelledby="epl-heading">
+      <h2 id="epl-heading">EPL — English Premier League</h2>
+
+      <article class="team-card">
+        <h3>Manchester City</h3>
+        <p><strong>Form:</strong> W W W D W</p>
+        <p><strong>Strengths:</strong> Elite attacking unit. World-class players in every position.</p>
+        <p><strong>Weaknesses:</strong> Can be exposed by fast counter-attacking teams.</p>
+      </article>
+
+      <article class="team-card">
+        <h3>Liverpool</h3>
+        <p><strong>Form:</strong> W W L W W</p>
+        <p><strong>Strengths:</strong> Almost unbeatable at Anfield. High-energy pressing style.</p>
+        <p><strong>Weaknesses:</strong> Struggle against deep-defending teams. Defensive injuries this season.</p>
+      </article>
+
+      <article class="team-card">
+        <h3>Arsenal</h3>
+        <p><strong>Form:</strong> W W W W L</p>
+        <p><strong>Strengths:</strong> Excellent attacking form. Young, energetic squad that presses for 90 minutes.</p>
+        <p><strong>Weaknesses:</strong> Drop points in high-pressure big games.</p>
+      </article>
+    </section>
+
+    <hr>
+
+    <!-- La Liga -->
+    <section id="laliga" class="league-section" aria-labelledby="laliga-heading">
+      <h2 id="laliga-heading">La Liga — Spain</h2>
+
+      <article class="team-card">
+        <h3>Real Madrid</h3>
+        <p><strong>Form:</strong> W W W L W</p>
+        <p><strong>Strengths:</strong> World-class talent and big-game experience throughout the squad.</p>
+        <p><strong>Weaknesses:</strong> Older players fatigue later in the season.</p>
+      </article>
+
+      <article class="team-card">
+        <h3>Barcelona</h3>
+        <p><strong>Form:</strong> W D W W W</p>
+        <p><strong>Strengths:</strong> Dominant at Camp Nou. Strong possession-based football.</p>
+        <p><strong>Weaknesses:</strong> High defensive line exposed by pace on the counter.</p>
+      </article>
+
+      <article class="team-card">
+        <h3>Atletico Madrid</h3>
+        <p><strong>Form:</strong> D W W D W</p>
+        <p><strong>Strengths:</strong> Among the best defences in La Liga. Very hard to beat at home.</p>
+        <p><strong>Weaknesses:</strong> Limited attacking output — rely heavily on 1–0 wins.</p>
+      </article>
+    </section>
+
+    <hr>
+
+    <p class="form-key"><strong>Form Key:</strong> W = Win &nbsp; D = Draw &nbsp; L = Loss</p>
+    <p>For full detail including <strong>When NOT to bet</strong>, visit the <a href="teams.html">Teams page</a>.</p>
+
+    <hr>
+
+    <!-- Responsible gambling notice -->
+    <p class="responsible-gambling">
+      ⚠ Please only bet what you can afford to lose. You must be 18 or older to gamble.
+      Call <strong>0800 006 008</strong> (free, 24/7) if gambling is a problem.
+    </p>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <p>&copy; 2026 TipStar. All rights reserved.</p>
+    <p class="disclaimer">TipStar provides information only. We do not guarantee any wins.</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="teams.html">Teams</a>
+      <a href="enquiry.html">Enquiry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <!-- Leaflet JS for interactive map (used on contact page; loaded here for caching) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Main JS file -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# robots.txt — TipStar
+# Instructs search engine crawlers which pages to index
+
+User-agent: *
+Allow: /
+
+# Allow all pages to be indexed
+Allow: /index.html
+Allow: /about.html
+Allow: /teams.html
+Allow: /enquiry.html
+Allow: /contact.html
+
+# Block crawlers from indexing JS and CSS source files
+Disallow: /js/
+Disallow: /css/
+
+# Sitemap location
+Sitemap: https://tipstar.co.za/sitemap.xml

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO META TAGS -->
+  <title>Enquiry | Ask TipStar a Soccer Betting Question</title>
+  <meta name="description" content="Ask TipStar a question about soccer betting tips, specific teams, or our service. Fill in the form and we will respond within 1–2 business days.">
+  <meta name="keywords" content="soccer betting enquiry, ask about team tips, TipStar contact form, PSL team question, betting help South Africa">
+  <meta name="robots" content="index, follow">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>TipStar</h1>
+    <p>Enquiry</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="teams.html">Teams</a></li>
+      <li><a href="enquiry.html" class="active">Enquiry</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section aria-labelledby="enquiry-heading">
+      <h2 id="enquiry-heading">Enquiry Form</h2>
+      <p>Have a question or want to ask about a specific team? Fill in the form below. All fields marked with <strong>*</strong> are required.</p>
+    </section>
+
+    <!-- =====================
+         ENQUIRY FORM
+         JS in main.js handles:
+         - Real-time field validation on blur
+         - Full validation on submit
+         - AJAX-style submission (no page reload)
+         - Contextual response box shown after submit
+         Each field has a sibling .error-msg span that
+         JS populates and shows/hides dynamically.
+         ===================== -->
+    <form id="enquiry-form" action="#" method="post" novalidate>
+
+      <!-- Full name -->
+      <label for="name">Full Name <span aria-hidden="true">*</span></label>
+      <input type="text" id="name" name="name"
+             placeholder="e.g. Sipho Dlamini"
+             autocomplete="name"
+             minlength="2" required>
+      <span class="error-msg" id="name-error" role="alert"></span>
+
+      <!-- Email -->
+      <label for="email">Email Address <span aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email"
+             placeholder="e.g. sipho@email.com"
+             autocomplete="email" required>
+      <span class="error-msg" id="email-error" role="alert"></span>
+
+      <!-- Phone — optional, validated as SA number if provided -->
+      <label for="phone">Phone Number <span style="color:var(--grey);font-weight:400;">(optional)</span></label>
+      <input type="tel" id="phone" name="phone"
+             placeholder="e.g. 082 123 4567"
+             autocomplete="tel"
+             pattern="0\d{9}">
+      <span class="error-msg" id="phone-error" role="alert"></span>
+
+      <!-- Age confirmation checkbox — required by SA gambling law -->
+      <br>
+      <input type="checkbox" id="age" name="age" required>
+      <label for="age">I confirm that I am 18 years of age or older <span aria-hidden="true">*</span></label>
+      <span class="error-msg" id="age-error" role="alert" style="display:block;margin-top:0.3rem;"></span>
+      <br>
+
+      <!-- Enquiry type select -->
+      <label for="type">What is your enquiry about? <span aria-hidden="true">*</span></label>
+      <select id="type" name="type" required>
+        <option value="">— Please select —</option>
+        <option value="question">General Question</option>
+        <option value="team">Ask About a Team</option>
+        <option value="feedback">Feedback</option>
+        <option value="other">Other</option>
+      </select>
+      <span class="error-msg" id="type-error" role="alert"></span>
+
+      <!-- Team name — optional -->
+      <label for="team">Which team? <span style="color:var(--grey);font-weight:400;">(if applicable)</span></label>
+      <input type="text" id="team" name="team"
+             placeholder="e.g. Kaizer Chiefs">
+
+      <!-- Message -->
+      <label for="message">Your Message <span aria-hidden="true">*</span></label>
+      <textarea id="message" name="message" rows="5"
+                placeholder="Type your question or message here (minimum 10 characters)…"
+                minlength="10" required></textarea>
+      <span class="error-msg" id="message-error" role="alert"></span>
+
+      <!-- Buttons -->
+      <input type="submit" value="Send Enquiry">
+      <input type="reset" value="Clear Form">
+
+    </form>
+
+    <!-- =====================
+         PROCESS RESPONSE BOX
+         Hidden by default. JS shows this after a
+         successful form submission with a
+         contextual message based on enquiry type.
+         ===================== -->
+    <div id="enquiry-response" class="form-response" role="status" aria-live="polite">
+      <h3><!-- Filled by JS --></h3>
+      <p><!-- Filled by JS --></p>
+    </div>
+
+  </main>
+
+  <footer id="footer">
+    <p>&copy; 2026 TipStar. All rights reserved.</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="teams.html">Teams</a>
+      <a href="enquiry.html">Enquiry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

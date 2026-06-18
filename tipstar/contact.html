@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO META TAGS -->
+  <title>Contact TipStar | Johannesburg & Cape Town</title>
+  <meta name="description" content="Contact TipStar — our offices are in Sandton, Johannesburg and Cape Town CBD. Send us a message directly from this page or call +27 11 234 5678.">
+  <meta name="keywords" content="contact TipStar, TipStar Johannesburg, TipStar Cape Town, soccer tips contact, betting tips South Africa contact">
+  <meta name="robots" content="index, follow">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Leaflet CSS for interactive map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <header>
+    <h1>TipStar</h1>
+    <p>Contact Us</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="teams.html">Teams</a></li>
+      <li><a href="enquiry.html">Enquiry</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- Contact details -->
+    <section aria-labelledby="contact-details-heading">
+      <h2 id="contact-details-heading">Contact Details</h2>
+      <p><strong>Email:</strong> <a href="mailto:info@tipstar.co.za">info@tipstar.co.za</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+27112345678">+27 11 234 5678</a></p>
+      <p><strong>Hours:</strong> Mon–Fri 08:00–17:00 &nbsp;|&nbsp; Sat 09:00–13:00 &nbsp;|&nbsp; Sun Closed</p>
+    </section>
+
+    <hr>
+
+    <!-- =====================
+         INTERACTIVE MAP — LEAFLET
+         An open-source interactive map (no API key
+         needed) replacing static Google Maps iframes.
+         JS initialises the map and adds markers for
+         both office locations.
+         ===================== -->
+    <section aria-labelledby="offices-heading">
+      <h2 id="offices-heading">Our Offices</h2>
+
+      <article aria-label="Johannesburg office">
+        <h3>Johannesburg Office</h3>
+        <p>123 Rivonia Road, Sandton, Johannesburg, 2196</p>
+        <p><strong>Phone:</strong> <a href="tel:+27112345678">+27 11 234 5678</a></p>
+      </article>
+
+      <article aria-label="Cape Town office">
+        <h3>Cape Town Office</h3>
+        <p>45 Long Street, Cape Town CBD, 8001</p>
+        <p><strong>Phone:</strong> <a href="tel:+27219876543">+27 21 987 6543</a></p>
+      </article>
+
+      <!-- Interactive Leaflet map — both offices shown as markers -->
+      <div id="leaflet-map" role="application" aria-label="Interactive map showing TipStar office locations in Johannesburg and Cape Town"></div>
+    </section>
+
+    <hr>
+
+    <!-- =====================
+         CONTACT FORM
+         JS validates all fields then compiles a
+         mailto: link so the user's email client
+         opens with the message pre-filled,
+         addressed to info@tipstar.co.za.
+         ===================== -->
+    <section aria-labelledby="contact-form-heading">
+      <h2 id="contact-form-heading">Send a Message</h2>
+      <p>Complete the form below. On submission, your email client will open with the message pre-filled and ready to send to <a href="mailto:info@tipstar.co.za">info@tipstar.co.za</a>.</p>
+
+      <form id="contact-form" action="#" method="post" novalidate>
+
+        <!-- Full name -->
+        <label for="contact-name">Full Name <span aria-hidden="true">*</span></label>
+        <input type="text" id="contact-name" name="name"
+               placeholder="e.g. Thabo Mokoena"
+               autocomplete="name" required>
+        <span class="error-msg" id="cname-error" role="alert"></span>
+
+        <!-- Email -->
+        <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+        <input type="email" id="contact-email" name="email"
+               placeholder="e.g. thabo@email.com"
+               autocomplete="email" required>
+        <span class="error-msg" id="cemail-error" role="alert"></span>
+
+        <!-- Subject -->
+        <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+        <input type="text" id="contact-subject" name="subject"
+               placeholder="e.g. Question about weekend tips"
+               minlength="4" required>
+        <span class="error-msg" id="csubject-error" role="alert"></span>
+
+        <!-- Message type select -->
+        <label for="contact-msgtype">Type of Message</label>
+        <select id="contact-msgtype" name="msgtype">
+          <option value="general">General Message</option>
+          <option value="tip-request">Tip Request</option>
+          <option value="partnership">Partnership / Advertising</option>
+          <option value="complaint">Complaint</option>
+          <option value="other">Other</option>
+        </select>
+
+        <!-- Message body -->
+        <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+        <textarea id="contact-message" name="message" rows="5"
+                  placeholder="Type your full message here (minimum 20 characters)…"
+                  minlength="20" required></textarea>
+        <span class="error-msg" id="cmessage-error" role="alert"></span>
+
+        <!-- Submit — opens email client via JS -->
+        <input type="submit" value="Open in Email Client">
+
+      </form>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <p>&copy; 2026 TipStar. All rights reserved.</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="teams.html">Teams</a>
+      <a href="enquiry.html">Enquiry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Inline script to initialise the Leaflet map with both office markers -->
+  <script>
+    // Initialise map centred between JHB and CT
+    var map = L.map('leaflet-map').setView([-29.5, 26.5], 5);
+
+    // OpenStreetMap tile layer (free, no API key needed)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 18
+    }).addTo(map);
+
+    // Johannesburg office marker
+    L.marker([-26.107, 28.057])
+      .addTo(map)
+      .bindPopup('<strong>TipStar JHB</strong><br>123 Rivonia Road, Sandton<br>+27 11 234 5678')
+      .openPopup();
+
+    // Cape Town office marker
+    L.marker([-33.925, 18.423])
+      .addTo(map)
+      .bindPopup('<strong>TipStar Cape Town</strong><br>45 Long Street, Cape Town CBD<br>+27 21 987 6543');
+  </script>
+
+  <!-- Main JS for form validation -->
+  <script src="js/main.js"></script>
+</body>
+</html>
